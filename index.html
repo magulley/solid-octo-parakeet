@@ -10,20 +10,31 @@
 <main class="environment-page">
   <div id="feedback" class="feedback" hidden></div>
   <header class="environment-header">
-    <img src="img/environment-collage.svg" alt="Collage of environmental symbols">
-    <p>environment environment environment environment environment</p>
-    <h1>THE ENVIRONMENTAL INFORMATION CENTER</h1>
-    <p>facts facts facts • numbers numbers numbers • important important important</p>
-    <nav aria-label="Environmental topics">
-      <button onclick="flash('Air selected')">AIR</button><button onclick="flash('Ocean selected')">OCEAN</button><button onclick="flash('Trees selected')">TREES</button><button onclick="flash('Trash selected')">TRASH</button><button onclick="flash('More selected')">MORE MORE</button>
-    </nav>
-  </header>
+    <div class="header-content">
+        <img src="img/environment-collage.svg" alt="Collage of environmental symbols">
 
-  <section class="number-cloud" aria-label="Environmental numbers without useful organization">
-    <h2>GLOBAL WARMING TEMPERATURES AND OTHER NUMBERS YOU SHOULD KNOW RIGHT NOW remove caps</h2>
+        <div class="header-text">
+            <h1>The Environmental Information Center</h1>
+            <p>Explore environmental issues and learn how everyday actions can make a difference.</p>
+        </div>
+    </div>
+
+    <nav aria-label="Environmental topics">
+        <button onclick="flash('Air selected')">Air</button>
+        <button onclick="flash('Ocean selected')">Ocean</button>
+        <button onclick="flash('Trees selected')">Forests</button>
+        <button onclick="flash('Trash selected')">Waste</button>
+        <button onclick="flash('More selected')">More Topics</button>
+    </nav>
+</header>
+
+  <section class="number-cloud" aria-labelledby="warming-heading">
+    <h2 id="warming-heading">Understanding Global Warming</h2>
+
+    <p>Global warming refers to the long-term increase in Earth's average temperature. Explore different measurements used to understand our changing climate.</p>
+
     <div id="numbers"></div>
-    <p>Global warming global warming warming warming means average temperatures are increasing, but the temperatures above mix continental records, annual global averages, monthly averages, land changes, ocean changes, atmospheric carbon dioxide, emissions, years, limits, and hypothetical scenarios. Africa 48.8 Asia 53.9 Europe 48.8 North America 56.7 South America 48.9 Australia 50.7 Antarctica 18.3 global 1.2 ocean 0.88 Arctic 3.1. Hot hot hotter hotter warming warming global global global.</p>
-  </section>
+</section>
 
   <section class="repeated-concept">
     <h2>THREE DIFFERENT MESSAGES THAT ARE ACTUALLY THE SAME MESSAGE</h2>
