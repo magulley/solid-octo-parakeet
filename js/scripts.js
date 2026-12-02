@@ -1,14 +1,13 @@
 const categories = [
     {
-        title: 'Temperature Changes',
-        stats: [
-            ['Global', '+1.2°C'],
-            ['Ocean', '+0.88°C'],
-            ['Arctic', '+3.1°C'],
-            ['Land', '+1.59°C'],
-            ['Sea', '+0.88°C']
-        ]
-    },
+    title: 'Temperature Changes',
+    stats: [
+        ['Global', '+1.2°C'],
+        ['Ocean', '+0.88°C'],
+        ['Arctic', '+3.1°C'],
+        ['Land', '+1.59°C']
+    ]
+},
     {
         title: 'Continental Temperature Records',
         stats: [

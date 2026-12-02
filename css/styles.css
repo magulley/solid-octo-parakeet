@@ -101,11 +101,27 @@ nav button:focus-visible {
 
     .number-cloud span:nth-child(4n) { font-size: 31px; }
 
-    .repeated-concept { width: 100%; margin: 0 0 32px; padding: 11px 22px; border: 8px dashed #000; background: rgba(224,90,130,.58); transform: rotate(-.4deg); }
+    .repeated-concept {
+    width: 100%;
+    margin: 0 0 32px;
+    padding: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+}
 
-    .repeated-concept p { display: inline; margin: 0; font-size: 14px; line-height: 1.05; }
+.repeated-concept h2 {
+    margin: 0 0 12px;
+    font-size: 1.75rem;
+    line-height: 1.3;
+    color: var(--primary);
+}
 
-    .repeated-concept p::after { content: " SAME SAME SAME "; font-weight: 900; }
+.repeated-concept p {
+    margin: 0;
+    max-width: 75ch;
+    font-size: 1rem;
+    line-height: 1.6;
+}
 
     .topic-stream { width: 100%; margin: 0 0 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
@@ -168,6 +184,10 @@ nav button:focus-visible {
         align-items: flex-start;
         gap: 16px;
     }
+
+    .repeated-concept {
+    padding: 24px;
+}
 
     .topic {
         width: 100%;
