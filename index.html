@@ -8,7 +8,7 @@
 </head>
 <body>
 <main class="environment-page">
-  <div id="feedback" class="feedback" hidden></div>
+  <div id="feedback" class="feedback" role="status" hidden></div>
   <header class="environment-header">
     <div class="header-content">
         <img src="img/environment-collage.svg" alt="Collage of environmental symbols">
@@ -20,12 +20,12 @@
     </div>
 
     <nav aria-label="Environmental topics">
-        <button onclick="flash('Air selected')">Air</button>
-        <button onclick="flash('Ocean selected')">Ocean</button>
-        <button onclick="flash('Trees selected')">Forests</button>
-        <button onclick="flash('Trash selected')">Waste</button>
-        <button onclick="flash('More selected')">More Topics</button>
-    </nav>
+    <a href="#air">Air</a>
+    <a href="#ocean">Ocean</a>
+    <a href="#forest">Forests</a>
+    <a href="#ewaste">Waste</a>
+    <a href="#topics">More Topics</a>
+</nav>
 </header>
 
   <section class="number-cloud" aria-labelledby="warming-heading">
@@ -42,56 +42,58 @@
   </section>
 
   
-<section class="topic-stream">
+<section class="topic-stream" id="topics">
 
-    <article class="topic air">
+    <article class="topic air" id="air">
       <h2>Air Quality</h2>
         <img src="img/air-factory.svg" alt="Factory chimneys and clouds">
         <p>Air pollution from vehicles, factories, and other sources can affect human health and the environment. Reducing emissions and using cleaner transportation can help improve air quality.</p>
-        <button onclick="flash('A report opened')">Learn More</button>
+        <button onclick="flash('Air quality information selected', this)">Learn More</button>
     </article>
 
-    <article class="topic ocean">
+    <article class="topic ocean" id="ocean">
     <h2>Plastic Pollution</h2>
     <img src="img/ocean-trash.svg" alt="Fish swimming around bottles and bags">
     <p>Plastic waste in oceans and rivers can harm aquatic wildlife. Over time, plastic breaks down into smaller particles that can enter the food chain. Reducing single-use plastics can help protect aquatic ecosystems.</p>
-    <a onclick="flash('No destination was identified')">Learn About Plastic Pollution</a>
+    <button onclick="flash('Plastic pollution information selected', this)">Learn About Plastic Pollution</button>
 </article>
 
-    <article class="topic forest">
+    <article class="topic forest" id="forest">
         <h2>Forest Conservation</h2>
         <p>Forests absorb carbon dioxide, provide habitats for wildlife, and help regulate the climate. Deforestation and wildfires can disrupt these benefits. Protecting and restoring forests helps maintain healthy ecosystems.</p>
-        <button onclick="flash('Tree data selected')">Forest Loss</button>
-        <button onclick="flash('Another number selected')">Tree Cover</button>
+        <button onclick="flash('Tree data selected', this)">Forest Loss</button>
+        <button onclick="flash('Another number selected', this)">Tree Cover</button>
     </article>
 
     <article class="topic household">
-        <h2>Household Water Conservation</h2>
-        <p>Reducing water use at home helps conserve natural resources. Turning off faucets when they are not in use and repairing leaks are simple ways to reduce unnecessary water consumption.</p>
+    <h2>Household Water Conservation</h2>
 
-        <form onsubmit="event.preventDefault(); flash('The calculator did not calculate anything')">
-            <label>
-                Enter a number
-                <input value="42">
-            </label>
-            <label>
-                Another number
-                <input placeholder="liters or gallons?">
-            </label>
-            <button>Calculate Water Usage</button>
-        </form>
-    </article>
+    <p>Reducing water use at home helps conserve natural resources. Turning off faucets when they are not in use and repairing leaks are simple ways to reduce unnecessary water consumption.</p>
+
+    <form onsubmit="showWaterError(event)" novalidate>
+
+        <label for="gallons">Water amount (gallons)</label>
+        <input type="number" id="gallons" min="0" step="any" value="42">
+
+        <label for="liters">Water amount (liters)</label>
+        <input type="number" id="liters" min="0" step="any" placeholder="Enter amount">
+
+        <button type="submit">Calculate Water Usage</button>
+        <p id="water-error" class="error-message" role="alert" hidden></p>
+
+    </form>
+</article>
 
     <article class="topic biodiversity">
         <h2>Protecting Biodiversity</h2>
         <p>Biodiversity refers to the variety of living organisms within an environment. Habitat loss, pollution, and climate change can threaten species and disrupt ecosystems. Protecting natural habitats helps preserve biodiversity.</p>
     </article>
 
-    <article class="topic ewaste">
+    <article class="topic ewaste" id="ewaste">
         <h2>Electronic Waste</h2>
         <p>Discarded electronics, including phones and batteries, can contain materials that are harmful to the environment. Repairing, reusing, and properly recycling electronics can reduce waste and conserve resources.</p>
-        <button onclick="flash('Map requested')">Find Recycling Locations</button>
-        <button onclick="flash('Collection information requested')">Collection Information</button>
+        <button onclick="flash('Map requested', this)">Find Recycling Locations</button>
+        <button onclick="flash('Collection information requested', this)">Collection Information</button>
     </article>
 
     <article class="topic invasive">
@@ -107,11 +109,24 @@
     <article class="topic energy">
         <h2>Energy at Home</h2>
         <p>Households can reduce energy consumption by using energy-efficient appliances, turning off unused electronics, and improving insulation. Renewable energy sources, such as solar power, can also help reduce greenhouse gas emissions.</p>
-        <button onclick="flash('You pledged an unspecified action')">Take Action</button>
+        <button onclick="flash('Energy conservation action selected', this)">Take Action</button>
     </article>
 </section>
-  <section class="final-wall"><h2>WHAT CAN YOU DO WHAT CAN YOU DO WHAT CAN YOU DO?</h2><p>Learn more learn more learn more. Reduce reuse recycle reduce reuse recycle. Join today tomorrow yesterday. Read every paragraph, remember every number, compare every unit, and decide which action is important without any hierarchy, grouping, source labels, or meaningful visual structure.</p><button onclick="flash('Thank you for doing something')">DO SOMETHING</button></section>
-  <footer>environment • environment • environment • numbers • numbers • numbers • 2026 • 417 • 73 • 1.5 • 8300000</footer>
+  <section class="final-wall">
+    <h2>Make a Difference</h2>
+
+    <p>Small everyday actions can help protect the environment.
+    Reduce waste, conserve water and energy, and make
+    environmentally conscious choices.</p>
+
+    <button onclick="flash('Explore the environmental topics above for ways to get started.', this)">
+        Explore Environmental Actions
+    </button>
+</section>
+  <footer>
+    <p>The Environmental Information Center</p>
+    <p>Promoting environmental awareness and everyday sustainability.</p>
+</footer>
 </main>
 <script src="js/scripts.js"></script>
 </body>

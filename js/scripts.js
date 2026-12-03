@@ -1,13 +1,14 @@
+
 const categories = [
     {
-    title: 'Temperature Changes',
-    stats: [
-        ['Global', '+1.2°C'],
-        ['Ocean', '+0.88°C'],
-        ['Arctic', '+3.1°C'],
-        ['Land', '+1.59°C']
-    ]
-},
+        title: 'Temperature Changes',
+        stats: [
+            ['Global', '+1.2°C'],
+            ['Ocean', '+0.88°C'],
+            ['Arctic', '+3.1°C'],
+            ['Land', '+1.59°C']
+        ]
+    },
     {
         title: 'Continental Temperature Records',
         stats: [
@@ -45,6 +46,8 @@ const categories = [
     }
 ];
 
+/* Numerical Information */
+
 document.getElementById('numbers').innerHTML = categories.map(category => `
     <div class="stat-group">
         <h3>${category.title}</h3>
@@ -59,14 +62,52 @@ document.getElementById('numbers').innerHTML = categories.map(category => `
     </div>
 `).join('');
 
-let timer;
+/* General Feedback */
 
-function flash(message) {
+function flash(message, element) {
     const box = document.getElementById('feedback');
-    box.textContent = message;
+
+    if (!box || !element) {
+        return;
+    }
+
+    const container = element.closest('nav, article, .final-wall');
+
+    if (container) {
+        container.appendChild(box);
+    } else {
+        element.insertAdjacentElement('afterend', box);
+    }
+
     box.hidden = false;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-        box.hidden = true;
-    }, 1800);
+    box.textContent = message;
+}
+
+/* Household Water Error */
+
+function showWaterError(event) {
+    event.preventDefault();
+
+    const gallons = document.getElementById('gallons');
+    const liters = document.getElementById('liters');
+    const error = document.getElementById('water-error');
+
+    gallons.removeAttribute('aria-invalid');
+    liters.removeAttribute('aria-invalid');
+
+    const invalidFields = [gallons, liters].filter(
+        input => input.value.trim() === '' || !input.validity.valid
+    );
+
+    if (invalidFields.length > 0) {
+        invalidFields.forEach(input => {
+            input.setAttribute('aria-invalid', 'true');
+        });
+
+        error.textContent = '⚠ Error: Enter a valid, nonnegative amount in both fields.';
+    } else {
+        error.textContent = '⚠ Error: The calculation could not be completed.';
+    }
+
+    error.hidden = false;
 }

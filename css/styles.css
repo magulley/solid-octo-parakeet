@@ -93,24 +93,24 @@ nav {
     border-top: 1px solid var(--accent);
 }
 
-nav button {
+nav a {
+    display: inline-block;
     padding: 12px 20px;
-    border: none;
     border-radius: 4px;
     background: var(--accent);
     color: var(--primary);
-    font-family: inherit;
     font-size: 1rem;
     font-weight: 600;
+    text-decoration: none;
     transition: background-color 0.2s;
 }
 
-nav button:hover {
+nav a:hover {
     background: var(--primary);
     color: var(--surface);
 }
 
-nav button:focus-visible {
+nav a:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 4px;
 }
@@ -273,102 +273,194 @@ nav button:focus-visible {
 }
 
 .topic button {
-    margin: 2px;
-    padding: 8px 14px;
-    border: 3px solid #000;
-    background: transparent;
-    font-weight: 900;
+    margin: 4px 8px 4px 0;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--primary);
+    color: var(--surface);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background-color 0.2s;
+}
+
+.topic button:hover {
+    background: #365747;
+}
+
+.topic button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
 }
 
 .topic a {
-    display: block;
+    display: inline-block;
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 600;
     text-decoration: underline;
-    font-weight: 900;
+    text-underline-offset: 4px;
+}
+
+.topic a:hover {
+    color: #365747;
+    text-decoration-thickness: 2px;
+}
+
+.topic a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
 }
 
 /* =========================
    Household Water Calculator
-   Pending Redesign
    ========================= */
+
+.household form {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--background);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+}
 
 .household label {
     display: block;
-    font-size: 11px;
-    font-weight: 900;
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary);
 }
 
 .household input {
     width: 100%;
-    padding: 4px;
-    text-align: center;
-    color: #000 !important;
-    border: 2px solid #000;
-    background: rgba(255, 255, 255, .4);
+    padding: 12px;
+    margin: 0 0 16px;
+    border: 1px solid #78867d;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: left;
 }
 
-/* =========================
-   Biodiversity Status
-   Pending Redesign
-   ========================= */
-
-.status-row {
-    display: flex;
-    justify-content: center;
+.household input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
-.status-row span {
-    padding: 6px;
-    border: 2px solid #000;
-    background: rgba(255, 255, 255, .3);
-    font-size: 10px;
+.household form button {
+    margin: 0;
+}
+.household .error-message {
+    margin: 16px 0 0;
+    padding: 12px;
+    border-left: 4px solid #b42318;
+    border-radius: 4px;
+    background: #fdf2f2;
+    color: #b42318;
+    font-size: 0.95rem;
+}
+
+.household input[aria-invalid="true"] {
+    border: 2px solid #b42318;
 }
 
 /* =========================
    Closing Section
-   Pending Redesign
    ========================= */
 
 .final-wall {
     width: 100%;
     margin: 0 0 32px;
-    padding: 18px;
-    border: 9px dotted #000;
-    background: rgba(106, 178, 201, .62);
+    padding: 32px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+}
+
+.final-wall h2 {
+    margin: 0 0 12px;
+    font-size: 1.75rem;
+    line-height: 1.3;
+    color: var(--primary);
+}
+
+.final-wall p {
+    margin: 0 0 20px;
+    max-width: 75ch;
+    line-height: 1.6;
 }
 
 .final-wall button {
-    padding: 18px 50px;
-    border: 5px solid #000;
-    background: #7fc257;
-    font-weight: 900;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--primary);
+    color: var(--surface);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background-color 0.2s;
+}
+
+.final-wall button:hover {
+    background: #365747;
+}
+
+.final-wall button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.final-wall .feedback {
+    background: var(--surface);
 }
 
 /* =========================
    Footer
-   Pending Redesign
    ========================= */
 
 footer {
-    padding: 22px;
-    font-size: 12px;
-    font-weight: 900;
+    padding: 24px 0;
+    border-top: 1px solid var(--accent);
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text);
+}
+
+footer p {
+    margin: 0;
+}
+
+footer p:first-child {
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: var(--primary);
 }
 
 /* =========================
    Feedback Messages
-   Pending Redesign
    ========================= */
 
 .feedback {
-    position: fixed;
-    z-index: 20;
-    top: 15px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 12px 18px;
-    border: 4px solid #000;
-    background: #8eca56;
-    font-weight: 900;
+    margin: 12px 0;
+    padding: 12px 16px;
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+nav .feedback {
+    flex-basis: 100%;
 }
 
 /* =========================
@@ -419,5 +511,8 @@ footer {
 
 .topic {
     padding: 20px;
+}
+.final-wall {
+    padding: 24px;
 }
 }
